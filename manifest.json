@@ -4,13 +4,13 @@
   "manifest_version": 1,
   "description": "仿 FromSoftware / 血源诅咒风格的枭熊全员屏幕文字横幅扩展（保留原地图背景，仅 GM 可触发）。",
   "author": "Custom OBR Extension",
-  "icon": "./icon.svg",
+  "icon": "/owlbear-souls/icon.svg",
   "action": {
     "title": "魂系横幅提示",
-    "icon": "./icon.svg",
-    "popover": "./popover.html",
+    "icon": "/owlbear-souls/icon.svg",
+    "popover": "/owlbear-souls/popover.html",
     "width": 430,
     "height": 680
   },
-  "background_url": "./background.html"
+  "background_url": "/owlbear-souls/background.html"
 }
