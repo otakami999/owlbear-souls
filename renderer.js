@@ -36,9 +36,26 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha))})`;
 }
 
+// Traditional / Japanese Kanji not present in Simplified-only Ma Shan Zheng
+const TRAD_OR_JP_PATTERN = /[殺斬仏竜復涙憑払見靈龍淚滅斬劍獵魘夢藝國學體戰撃關開門長風雲飛馬鳥魚黒]/;
+// Common Simplified-only characters not present in Japanese-only Yuji Boku
+const SIMPLIFIED_ONLY_PATTERN = /[杀斩龙泪凭见猎魇梦复灭剑艺国学体战击关开门长风云飞马鸟鱼黑苇发现痊愈]/;
+
+/**
+ * Selects a unified brush font so every character in a Sekiro Kanji/Hanzi phrase
+ * renders in the exact same typeface without mixed-font fallback.
+ */
+function pickBrushFontFamily(text) {
+  const str = text || "";
+  if (SIMPLIFIED_ONLY_PATTERN.test(str) && !TRAD_OR_JP_PATTERN.test(str)) {
+    return "'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif";
+  }
+  return "'Yuji Boku', 'Kaiti SC', 'STKaiti', 'KaiTi', serif";
+}
+
 /**
  * Renders the Soulsborne / Non-FromSoft banner DOM inside `container`.
- * `scale` adjusts sizes for mini preview (e.g. 0.35) vs fullscreen overlay (1.0).
+ * `scale` adjusts sizes for mini preview (e.g. 0.3) vs fullscreen overlay (1.0).
  */
 export function renderBanner(container, rawConfig, options = {}) {
   const cfg = { ...DEFAULT_STYLE, ...rawConfig };
@@ -97,7 +114,10 @@ export function renderBanner(container, rawConfig, options = {}) {
   content.style.padding = `0 ${Math.round(48 * scale)}px`;
   content.style.maxWidth = "92%";
 
-  const fontFamily = getFontFamily(cfg.fontId);
+  const displayCaption = cfg.uppercase ? (cfg.caption || "").toUpperCase() : (cfg.caption || "");
+  const fontFamily = cfg.fontId === "sekiro_brush"
+    ? pickBrushFontFamily(displayCaption)
+    : getFontFamily(cfg.fontId);
   const glowRgba = hexToRgba(cfg.glowColor, cfg.glowOpacity);
   const glowSoft = hexToRgba(cfg.glowColor, cfg.glowOpacity * 0.55);
   const glowPx = Math.max(0, cfg.glowSize * scale);
@@ -114,18 +134,18 @@ export function renderBanner(container, rawConfig, options = {}) {
     content.style.borderRadius = `${Math.max(2, 4 * scale)}px`;
   }
 
-  // Sekiro decorative large Kanji / Hanzi
+  // Sekiro decorative large Kanji / Hanzi (auto-selects unified brush font for SC vs TC/JP)
   if (cfg.layout === "sekiro" && cfg.kanjiText && cfg.kanjiText.trim()) {
     const kanji = document.createElement("div");
     kanji.className = "sb-kanji";
     kanji.textContent = cfg.kanjiText;
-    kanji.style.fontFamily = "'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif";
+    kanji.style.fontFamily = pickBrushFontFamily(cfg.kanjiText);
     kanji.style.fontSize = `${Math.round(Math.max(60, cfg.fontSize * 3.0) * scale)}px`;
-    kanji.style.lineHeight = "1.02";
+    kanji.style.lineHeight = "1.05";
     kanji.style.letterSpacing = "0.08em";
     kanji.style.color = cfg.glowColor;
     kanji.style.textShadow = `0 0 ${glowPx * 0.8}px ${glowRgba}, 0 0 ${glowPx * 2.0}px ${glowSoft}, 0 ${Math.max(2, 4 * scale)}px ${Math.max(6, 14 * scale)}px rgba(0,0,0,0.9)`;
-    kanji.style.marginBottom = `${Math.round(4 * scale)}px`;
+    kanji.style.marginBottom = `${Math.round(6 * scale)}px`;
     content.appendChild(kanji);
   }
 
@@ -137,7 +157,6 @@ export function renderBanner(container, rawConfig, options = {}) {
   titleWrap.style.alignItems = "center";
   titleWrap.style.justifyContent = "center";
 
-  const displayCaption = cfg.uppercase ? (cfg.caption || "").toUpperCase() : (cfg.caption || "");
   const fontSizePx = Math.max(12, Math.round(cfg.fontSize * scale));
 
   // Ghosted stretched echo layer (signature FromSoft look)
@@ -214,15 +233,17 @@ export function renderBanner(container, rawConfig, options = {}) {
     content.appendChild(line);
   }
 
-  // Optional sub-caption (Demon's Souls flavor text / Elden Ring sub-area / GTA V RESPECT+)
+  // Optional sub-caption (always uses clean serif for Sekiro area subtitles)
   if (cfg.subCaption && cfg.subCaption.trim()) {
     const sub = document.createElement("div");
     sub.className = "sb-sub";
     sub.textContent = cfg.subCaption;
     sub.style.marginTop = `${Math.round(12 * scale)}px`;
-    sub.style.fontFamily = fontFamily;
+    sub.style.fontFamily = cfg.layout === "area_sekiro"
+      ? "'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif"
+      : fontFamily;
     sub.style.fontSize = `${Math.max(10, Math.round(cfg.fontSize * 0.36 * scale))}px`;
-    sub.style.letterSpacing = cfg.layout === "gta_passed" ? "0.14em" : "0.08em";
+    sub.style.letterSpacing = cfg.layout === "gta_passed" || cfg.layout === "area_sekiro" ? "0.18em" : "0.08em";
     sub.style.color = cfg.layout === "gta_passed" ? "#ffffff" : cfg.color;
     sub.style.opacity = "0.92";
     sub.style.textShadow = `0 0 ${glowPx * 0.5}px ${glowSoft}, 0 ${Math.max(1, 2 * scale)}px ${Math.max(3, 6 * scale)}px rgba(0,0,0,0.9)`;

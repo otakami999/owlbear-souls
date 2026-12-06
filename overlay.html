@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&family=Oswald:wght@600;700&family=Share+Tech+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&family=Oswald:wght@600;700&family=Share+Tech+Mono&family=Yuji+Boku&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -45,9 +45,8 @@
         try {
           const config = decodePayload(raw);
           const responsiveScale = Math.min(1.2, Math.max(0.45, window.innerWidth / 1440));
-          // Wait briefly for web fonts (max 300ms) so animation starts crisp
           const fontWait = document.fonts && document.fonts.ready
-            ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))])
+            ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 400))])
             : Promise.resolve();
 
           fontWait.then(() => {

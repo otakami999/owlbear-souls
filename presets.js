@@ -5,7 +5,9 @@ export const FONT_OPTIONS = [
   { id: "garamond", label: "魂系衬线 (Cormorant / 宋体)", value: "'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif" },
   { id: "cinzel", label: "史诗碑文 (Cinzel / 宋体)", value: "'Cinzel', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif" },
   { id: "bloodborne", label: "血源细衬线 (Noto Serif / Georgia)", value: "'Noto Serif SC', 'Cormorant Garamond', Georgia, 'Times New Roman', serif" },
-  { id: "sekiro", label: "只狼毛笔 (Ma Shan Zheng / 楷体)", value: "'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif" },
+  { id: "sekiro_brush", label: "只狼毛笔 (简繁自动匹配)", value: "'Yuji Boku', 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', serif" },
+  { id: "sekiro_jp", label: "毛笔·日/繁 (Yuji Boku)", value: "'Yuji Boku', 'Kaiti SC', 'STKaiti', serif" },
+  { id: "sekiro_sc", label: "毛笔·简中 (马善政楷书)", value: "'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', serif" },
   { id: "impact", label: "粗体冲击 (Anton / 黑体)", value: "'Anton', Impact, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
   { id: "gtav", label: "GTA 窄黑 (Oswald / 黑体)", value: "'Oswald', 'Arial Narrow', 'PingFang SC', 'Microsoft YaHei', sans-serif" },
   { id: "mono", label: "终端等宽 (Share Tech Mono)", value: "'Share Tech Mono', 'Courier New', monospace" }
@@ -18,36 +20,35 @@ export const CATEGORIES = [
   { id: "non_fromsoft", label: "非魂系彩蛋" }
 ];
 
-// Default style template fields merged with each preset
 export const DEFAULT_STYLE = {
   category: "noun_verbed",
   game: "bloodborne",
-  layout: "banner", // banner | sekiro | area | area_sekiro | gta_passed | gta_wasted | melee | lethal | impact
+  layout: "banner",
   caption: "PREY SLAUGHTERED",
   subCaption: "",
   kanjiText: "",
   fontId: "bloodborne",
-  fontSize: 64,       // px on 1080p reference (scales smoothly with viewport)
+  fontSize: 64,
   fontWeight: 500,
-  letterSpacing: 0.14, // em
+  letterSpacing: 0.14,
   verticalScale: 1.0,
   uppercase: true,
   color: "#7dd8c2",
   glowColor: "#38b89b",
-  glowSize: 22,       // px
+  glowSize: 22,
   glowOpacity: 0.85,
-  echoOpacity: 0.32,  // subtle stretched ghost text behind main text
+  echoOpacity: 0.32,
   echoSpread: 1.06,
-  barOpacity: 0.72,   // translucent horizontal black band
-  barHeight: 170,     // px
+  barOpacity: 0.72,
+  barHeight: 170,
   outlineWidth: 0,
   outlineColor: "#000000",
   decorationLine: false,
   lineColor: "#d8d2c5",
-  gradient: "",       // optional CSS linear-gradient for text fill
-  fadeIn: 0.8,        // seconds
-  hold: 2.8,          // seconds
-  fadeOut: 1.2        // seconds
+  gradient: "",
+  fadeIn: 0.8,
+  hold: 2.8,
+  fadeOut: 1.2
 };
 
 export const PRESET_TREE = {
@@ -255,12 +256,12 @@ export const PRESET_TREE = {
       presets: [
         {
           id: "sk_shinobi",
-          name: "忍殺 / SHINOBI EXECUTION",
+          name: "忍殺 / SHINOBI EXECUTION (原版日文)",
           config: {
             layout: "sekiro",
             kanjiText: "忍殺",
             caption: "SHINOBI EXECUTION",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 38,
             letterSpacing: 0.22,
             color: "#e8e2d5",
@@ -268,7 +269,25 @@ export const PRESET_TREE = {
             glowSize: 22,
             glowOpacity: 0.9,
             barOpacity: 0.65,
-            barHeight: 240
+            barHeight: 245
+          }
+        },
+        {
+          id: "sk_shinobi_sc",
+          name: "忍杀 / SHINOBI EXECUTION (简中)",
+          config: {
+            layout: "sekiro",
+            kanjiText: "忍杀",
+            caption: "SHINOBI EXECUTION",
+            fontId: "garamond",
+            fontSize: 38,
+            letterSpacing: 0.22,
+            color: "#e8e2d5",
+            glowColor: "#b81d1d",
+            glowSize: 22,
+            glowOpacity: 0.9,
+            barOpacity: 0.65,
+            barHeight: 245
           }
         },
         {
@@ -278,7 +297,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "不死斬り",
             caption: "IMMORTALITY SEVERED",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 36,
             letterSpacing: 0.2,
             color: "#f0e6d8",
@@ -296,7 +315,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "鬼仏見出",
             caption: "SCULPTOR'S IDOL FOUND",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 34,
             letterSpacing: 0.18,
             color: "#dcecf5",
@@ -304,7 +323,7 @@ export const PRESET_TREE = {
             glowSize: 22,
             glowOpacity: 0.85,
             barOpacity: 0.6,
-            barHeight: 230
+            barHeight: 235
           }
         },
         {
@@ -314,7 +333,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "冥助あり",
             caption: "UNSEEN AID",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 36,
             letterSpacing: 0.22,
             color: "#e2dff5",
@@ -322,7 +341,7 @@ export const PRESET_TREE = {
             glowSize: 22,
             glowOpacity: 0.85,
             barOpacity: 0.6,
-            barHeight: 230
+            barHeight: 235
           }
         },
         {
@@ -332,7 +351,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "竜咳快復",
             caption: "DRAGONROT HEALED",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 36,
             letterSpacing: 0.2,
             color: "#f5ebd2",
@@ -340,7 +359,7 @@ export const PRESET_TREE = {
             glowSize: 22,
             glowOpacity: 0.85,
             barOpacity: 0.6,
-            barHeight: 230
+            barHeight: 235
           }
         },
         {
@@ -350,7 +369,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "拝涙",
             caption: "GRACIOUS GIFT OF TEARS",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 34,
             letterSpacing: 0.18,
             color: "#e6f2f5",
@@ -368,7 +387,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "厄憑",
             caption: "SINISTER BURDEN",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 36,
             letterSpacing: 0.2,
             color: "#d9b8c4",
@@ -386,7 +405,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "厄払",
             caption: "BURDEN DISPELLED",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 36,
             letterSpacing: 0.2,
             color: "#f2ebd9",
@@ -895,7 +914,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "死",
             caption: "DEATH",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 40,
             letterSpacing: 0.28,
             color: "#e6dcd5",
@@ -913,7 +932,7 @@ export const PRESET_TREE = {
             layout: "sekiro",
             kanjiText: "死",
             caption: "DEATH",
-            fontId: "sekiro",
+            fontId: "garamond",
             fontSize: 40,
             letterSpacing: 0.28,
             color: "#d4c8c8",
@@ -1060,7 +1079,7 @@ export const PRESET_TREE = {
             layout: "area_sekiro",
             caption: "苇名城 主城",
             subCaption: "ASHINA CASTLE",
-            fontId: "sekiro",
+            fontId: "sekiro_brush",
             fontSize: 62,
             letterSpacing: 0.16,
             uppercase: false,
