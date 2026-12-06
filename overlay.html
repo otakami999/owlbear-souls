@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soulsborne Banner Overlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&family=Oswald:wght@600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: transparent !important;
+        pointer-events: none;
+      }
+      #overlay-root {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="overlay-root"></div>
+    <script type="module">
+      import { decodePayload, renderBanner } from "./renderer.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("p");
+      const root = document.getElementById("overlay-root");
+
+      if (raw) {
+        try {
+          const config = decodePayload(raw);
+          const responsiveScale = Math.min(1.2, Math.max(0.45, window.innerWidth / 1440));
+          // Wait briefly for web fonts (max 300ms) so animation starts crisp
+          const fontWait = document.fonts && document.fonts.ready
+            ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))])
+            : Promise.resolve();
+
+          fontWait.then(() => {
+            renderBanner(root, config, { scale: responsiveScale, animate: true });
+          });
+        } catch (err) {
+          console.error("[Soulsborne Banner] Failed to decode overlay payload:", err);
+        }
+      }
+    </script>
+  </body>
+</html>

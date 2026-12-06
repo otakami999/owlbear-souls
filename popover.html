@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>魂系横幅提示 - GM 控制台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&family=Oswald:wght@600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./popover.css" />
+  </head>
+  <body>
+    <!-- Non-GM locked state -->
+    <div id="player-lock" class="lock-screen hidden">
+      <div class="lock-card">
+        <img src="./icon.svg" alt="" class="lock-icon" />
+        <h2>仅限 GM 操作</h2>
+        <p>该控制面板仅对房主（GM）开放。<br />当 GM 触发击杀或区域横幅时，你的地图画面将自动弹出同步效果。</p>
+      </div>
+    </div>
+
+    <!-- Main GM Panel -->
+    <div id="gm-panel" class="panel">
+      <header class="panel-header">
+        <div class="brand">
+          <img src="./icon.svg" alt="" class="brand-icon" />
+          <span>魂系横幅提示</span>
+        </div>
+        <span id="env-badge" class="badge">连接中…</span>
+      </header>
+
+      <!-- Live Mini Preview -->
+      <section class="preview-box" aria-label="实时效果预览">
+        <div id="preview-stage" class="preview-stage"></div>
+        <button id="btn-replay-preview" type="button" class="mini-btn" title="在预览区重播动画">重播动效</button>
+      </section>
+
+      <!-- Scrollable Controls -->
+      <main class="controls">
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="tabs" role="tablist"></div>
+
+        <!-- Game & Preset Selectors -->
+        <div class="grid-2">
+          <label class="field">
+            <span>游戏风格</span>
+            <select id="select-game"></select>
+          </label>
+          <label class="field">
+            <span>内置预设</span>
+            <select id="select-preset"></select>
+          </label>
+        </div>
+
+        <!-- Text Inputs -->
+        <label class="field">
+          <span>主文字（支持中英文与换行）</span>
+          <textarea id="input-caption" rows="2" placeholder="例如：PREY SLAUGHTERED / 已屠杀猎物"></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>副标题（可选）</span>
+            <input id="input-subcaption" type="text" placeholder="子区域名 / 附注" />
+          </label>
+          <label class="field" id="kanji-field">
+            <span>装饰大字（只狼风格）</span>
+            <input id="input-kanji" type="text" placeholder="如：忍殺 / 死" />
+          </label>
+        </div>
+
+        <!-- Typography -->
+        <div class="section-label">字体与外观</div>
+        <div class="grid-2">
+          <label class="field">
+            <span>字体</span>
+            <select id="select-font"></select>
+          </label>
+          <label class="field checkbox-field">
+            <input id="check-uppercase" type="checkbox" />
+            <span>英文自动全大写</span>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label class="field">
+            <span>字号 (px)</span>
+            <input id="input-fontsize" type="number" min="16" max="160" step="2" />
+          </label>
+          <label class="field">
+            <span>字距 (em)</span>
+            <input id="input-spacing" type="number" min="-0.05" max="0.6" step="0.02" />
+          </label>
+          <label class="field">
+            <span>黑条透明度</span>
+            <input id="input-bar-opacity" type="number" min="0" max="1" step="0.05" />
+          </label>
+        </div>
+
+        <!-- Colors & Glow -->
+        <div class="grid-4">
+          <label class="field color-field">
+            <span>文字色</span>
+            <input id="input-color" type="color" />
+          </label>
+          <label class="field color-field">
+            <span>外发光色</span>
+            <input id="input-glow-color" type="color" />
+          </label>
+          <label class="field">
+            <span>发光半径</span>
+            <input id="input-glow-size" type="number" min="0" max="80" step="2" />
+          </label>
+          <label class="field">
+            <span>发光强度</span>
+            <input id="input-glow-opacity" type="number" min="0" max="1" step="0.05" />
+          </label>
+        </div>
+
+        <!-- Animation Timing -->
+        <div class="section-label">动画时长（秒，支持手动输入）</div>
+        <div class="grid-3">
+          <label class="field">
+            <span>淡入 (秒)</span>
+            <input id="input-fade-in" type="number" min="0.1" max="10" step="0.1" />
+          </label>
+          <label class="field">
+            <span>停留 (秒)</span>
+            <input id="input-hold" type="number" min="0.2" max="30" step="0.1" />
+          </label>
+          <label class="field">
+            <span>淡出 (秒)</span>
+            <input id="input-fade-out" type="number" min="0.1" max="10" step="0.1" />
+          </label>
+        </div>
+
+        <!-- Custom Saved Presets -->
+        <div class="section-row">
+          <span class="section-label">我的常用预设</span>
+          <button id="btn-save-custom" type="button" class="link-btn">+ 保存当前配置</button>
+        </div>
+        <div id="custom-presets-list" class="custom-list"></div>
+      </main>
+
+      <!-- Footer Broadcast Actions -->
+      <footer class="panel-footer">
+        <button id="btn-broadcast-all" type="button" class="btn btn-primary">向全员显示</button>
+        <button id="btn-preview-self" type="button" class="btn btn-secondary">仅自己预览</button>
+        <button id="btn-clear-all" type="button" class="btn btn-ghost" title="立即关闭房间内正在显示的横幅">关闭</button>
+      </footer>
+    </div>
+
+    <!-- Standalone browser test overlay container -->
+    <div id="standalone-overlay" class="standalone-overlay hidden"></div>
+
+    <script type="module" src="./popover.js"></script>
+  </body>
+</html>
